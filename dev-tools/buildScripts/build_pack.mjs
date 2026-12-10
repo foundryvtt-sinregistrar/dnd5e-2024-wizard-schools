@@ -8,6 +8,7 @@ await rm(packPath, { recursive: true, force: true });
 
 const db = new ClassicLevel(packPath, { valueEncoding: "json" });
 const operations = [];
+// Preserve the original document provenance. Verified package compatibility is declared in module.json.
 const stats = {
   compendiumSource: null,
   duplicateSource: null,

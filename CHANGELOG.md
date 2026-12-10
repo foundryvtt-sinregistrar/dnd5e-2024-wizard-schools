@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [2.14.3] - 2026-12-10
+
+### Changed
+
+- Verified all four schools with Foundry VTT 14.371, D&D5e 6.1.2, and Player’s Handbook 2024 3.0.0.
+
+### Fixed
+
+- Split Enchantment now creates its two-target chat card when D&D5e has not provided message flags.
+- Undead Thralls creates its weapon damage effect with a valid Foundry document ID.
+- Compendium validation uses a temporary copy and can run while Foundry is open.
+
 ## [2.14.2] - 2026-11-27
 
 ### Changed

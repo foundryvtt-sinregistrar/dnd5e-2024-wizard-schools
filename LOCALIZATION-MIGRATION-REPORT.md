@@ -1,5 +1,7 @@
 # Localization migration report — 2026-10-03
 
+This report records the 2.14.0 localization migration. See [CHANGELOG.md](CHANGELOG.md) for subsequent releases.
+
 ## Delivered architecture
 
 `dnd5e-2024-wizard-schools` 2.14.0 is the English canonical module. It keeps the existing 24 Item IDs, UUIDs, activity IDs, Active Effect IDs, folder IDs, advancement IDs, formulas, and automation identifiers.

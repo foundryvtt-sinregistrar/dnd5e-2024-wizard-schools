@@ -28,8 +28,10 @@ jobs:
       - name: Install validation dependencies
         run: npm ci
 
-      - name: Validate module content
-        run: npm run validate
+      - name: Validate module content and automation
+        run: |
+          npm run validate
+          npm test
 
       - name: Verify tag matches manifest version
         env:
@@ -54,8 +56,6 @@ jobs:
 
       - name: Build module ZIPs
         run: |
-          # La validación abre LevelDB y actualiza sus logs. El ZIP se crea desde
-          # GITHUB_SHA, no desde esos cambios temporales del runner.
           python dev-tools/buildScripts/build_release.py --dist dist --ref "${GITHUB_SHA}" --allow-dirty
           ls -lah dist
 

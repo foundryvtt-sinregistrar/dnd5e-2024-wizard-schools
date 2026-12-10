@@ -20,6 +20,7 @@ import { isCommandUndeadEffect } from "../scripts/automation/command-undead.mjs"
 import { alterMemoriesHours, nearestCandidates } from "../scripts/automation/enchanter-assistance.mjs";
 import { applySummonFeatures } from "../scripts/automation/summons.mjs";
 import { stoneEffect, stoneItemData } from "../scripts/automation/transmuters-stone.mjs";
+import { registerSplitEnchantmentAutomation } from "../scripts/automation/split-enchantment.mjs";
 
 test("identifica rasgos por identifier y no por nombre traducido", () => {
   const feature = { type: "feat", system: { identifier: "benign-transposition" } };
@@ -64,6 +65,26 @@ test("Duplicar Encantamiento solo acepta actividades de una criatura", () => {
   assert.equal(isSingleCreatureActivity(multiple), false);
 });
 
+test("Duplicar Encantamiento crea la marca cuando el mensaje todavía no tiene flags", t => {
+  const handlers = new Map();
+  globalThis.Hooks = { on: (name, handler) => handlers.set(name, handler) };
+  globalThis.game = { settings: { get: () => true } };
+  t.after(() => { delete globalThis.Hooks; delete globalThis.game; });
+  registerSplitEnchantmentAutomation();
+
+  const actor = { isOwner: true, items: [{ type: "feat", system: { identifier: "split-enchantment" } }] };
+  const updates = {};
+  const activity = {
+    item: { type: "spell", system: { school: "enc", level: 1 }, actor },
+    target: { affects: { type: "creature", count: "1" } },
+    updateSource: data => Object.assign(updates, data)
+  };
+  const message = { data: { system: { targets: [] } } };
+  handlers.get("dnd5e.preUseActivity")(activity, { scaling: 0 }, {}, message);
+  assert.equal(updates["target.affects.count"], "2");
+  assert.equal(message.data.flags["dnd5e-2024-wizard-schools"].splitEnchantment, true);
+});
+
 test("Invocaciones Duraderas concede al menos 30 PG temporales", () => {
   const feature = { type: "feat", system: { identifier: "durable-summons" } };
   const caster = { items: [feature] };
@@ -91,7 +112,9 @@ test("Siervos Muertos Vivientes aumenta PG y daño de armas", () => {
   applySummonFeatures({ item: { type: "spell", actor: caster, system: { school: "nec" } } }, config);
   assert.equal(config.actorUpdates["system.attributes.hp.max"], 28);
   assert.equal(config.actorUpdates["system.attributes.hp.value"], 28);
-  assert.equal(config.actorUpdates.items[0].effects[0].changes[0].value, "3");
+  const [effect] = config.actorUpdates.items[0].effects;
+  assert.match(effect._id, /^[A-Za-z0-9]{16}$/);
+  assert.equal(effect.changes[0].value, "3");
 });
 
 test("Habituado a la Muerte en Vida bloquea solo reducciones de PG máximos", () => {

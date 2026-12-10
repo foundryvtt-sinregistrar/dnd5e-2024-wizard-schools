@@ -7,9 +7,9 @@
 </p>
 
 ![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.370-blue)
+![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
 ![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.1-blue)
+![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
 [![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/latest)
 [![Descargas totales](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
 
@@ -18,13 +18,13 @@ Añade las subclases de mago Conjurador, Encantador, Nigromante y Transmutador a
 
 ## Estado
 
-Compatible con Foundry VTT 14.367 o posterior y dnd5e 6.0.3 o posterior. Versión actual: 2.14.2. Su contenido se verificó como 2.14.1 con Foundry VTT 14.370.
+La versión **2.14.3** se verificó con Foundry VTT **14.371**, D&D5e **6.1.2** y Player’s Handbook 2024 **3.0.0**.
 
 ## Requisitos
 
 - Foundry VTT 14.367 o posterior.
 - El sistema dnd5e 6.0.3 o posterior.
-- El módulo oficial *Dungeons & Dragons Player's Handbook* (PHB 2024), que aporta la clase de mago y los conjuros de 2024.
+- El módulo oficial *Dungeons & Dragons Player's Handbook* (PHB 2024), versión 2.2.0 o posterior, que aporta la clase de mago y los conjuros de 2024.
 
 ## Instalación
 

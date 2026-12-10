@@ -1,5 +1,7 @@
 import { ClassicLevel } from "classic-level";
-import { access } from "node:fs/promises";
+import { access, cp, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { CONTENT_FOLDERS, CONTENT_ITEMS, MODULE_ID, PACK_COLLECTION } from "../../data/index.mjs";
@@ -59,23 +61,37 @@ if ( !minorAlchemyActivity?.duration?.concentration
 }
 
 const packPath = fileURLToPath(new URL("../../packs/classes24", import.meta.url));
-const db = new ClassicLevel(packPath, { valueEncoding: "json", readOnly: true });
 const packedIds = new Set();
 const packedItems = new Map();
 const packedFolderIds = new Set();
 const packedEffects = new Map();
-for await (const [key, value] of db.iterator({ gte: "!items!", lt: "!items!~" })) {
-  const id = String(key).slice("!items!".length);
-  packedIds.add(id);
-  packedItems.set(id, value);
+const temporaryRoot = await mkdtemp(join(tmpdir(), "wizard-schools-pack-"));
+const temporaryPack = join(temporaryRoot, "classes24");
+let db;
+try {
+  await cp(packPath, temporaryPack, {
+    recursive: true,
+    filter: path => !["LOCK", "LOG", "LOG.old"].includes(basename(path))
+  });
+  db = new ClassicLevel(temporaryPack, { valueEncoding: "json", readOnly: true });
+  await db.open();
+  for await (const [key, value] of db.iterator({ gte: "!items!", lt: "!items!~" })) {
+    const id = String(key).slice("!items!".length);
+    packedIds.add(id);
+    packedItems.set(id, value);
+  }
+  for await (const [key] of db.iterator({ gte: "!folders!", lt: "!folders!~" })) {
+    packedFolderIds.add(String(key).slice("!folders!".length));
+  }
+  for await (const [key, value] of db.iterator({ gte: "!items.effects!", lt: "!items.effects!~" })) {
+    packedEffects.set(String(key).slice("!items.effects!".length), value);
+  }
+} finally {
+  await db?.close();
+  if ( dirname(resolve(temporaryRoot)) === resolve(tmpdir()) ) {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
 }
-for await (const [key] of db.iterator({ gte: "!folders!", lt: "!folders!~" })) {
-  packedFolderIds.add(String(key).slice("!folders!".length));
-}
-for await (const [key, value] of db.iterator({ gte: "!items.effects!", lt: "!items.effects!~" })) {
-  packedEffects.set(String(key).slice("!items.effects!".length), value);
-}
-await db.close();
 
 if ( packedIds.size !== 24 ) errors.push(`El pack contiene ${packedIds.size} Items, no 24.`);
 for ( const id of ids ) if ( !packedIds.has(id) ) errors.push(`Falta ${id} en el pack.`);

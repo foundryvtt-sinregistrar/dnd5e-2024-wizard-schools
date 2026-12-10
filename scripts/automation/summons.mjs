@@ -1,7 +1,7 @@
 import { FEATURE_IDENTIFIERS } from "./constants.mjs";
 import { automationEnabled, classLevel, creatureType, findFeature, isSpellFromSchool } from "./utils.mjs";
 
-const THRALL_DAMAGE_EFFECT_ID = "wz24ThrallDmg01";
+const THRALL_DAMAGE_EFFECT_ID = "wz24ThrallDmg001";
 
 export function isEligibleSummon(activity, featureIdentifier, school) {
   const spell = activity?.item;

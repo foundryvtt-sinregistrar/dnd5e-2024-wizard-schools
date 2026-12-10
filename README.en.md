@@ -7,9 +7,9 @@
 </p>
 
 ![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.370-blue)
+![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
 ![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.1-blue)
+![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
 [![Latest release](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools?label=release)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=total%20downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
 
@@ -17,13 +17,13 @@ Adds the Conjurer, Enchanter, Necromancer, and Transmuter Wizard subclasses to t
 
 ## Status
 
-Compatible with Foundry VTT 14.367 or newer and dnd5e 6.0.3 or newer. Current version: 2.14.2. Its content was verified as 2.14.1 with Foundry VTT 14.370.
+Version **2.14.3** was verified with Foundry VTT **14.371**, D&D5e **6.1.2**, and Player’s Handbook 2024 **3.0.0**.
 
 ## Requirements
 
 - Foundry VTT 14.367 or newer.
 - The dnd5e system 6.0.3 or newer.
-- The official *Dungeons & Dragons Player's Handbook* (PHB 2024) module, which provides the 2024 Wizard class and spell content.
+- The official *Dungeons & Dragons Player's Handbook* (PHB 2024) module, version 2.2.0 or newer, which provides the 2024 Wizard class and spell content.
 
 ## Installation
 

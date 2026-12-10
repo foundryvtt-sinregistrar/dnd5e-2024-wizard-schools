@@ -1,4 +1,5 @@
 export const MODULE_ID = "dnd5e-2024-wizard-schools";
+// This flag records the managed content format. The release version is in module.json.
 export const CONTENT_VERSION = "1.14.4-automation.1";
 export const PACK_NAME = "classes24";
 export const PACK_LABEL = "D&D 2024 SubClasses - Wizard Schools";
