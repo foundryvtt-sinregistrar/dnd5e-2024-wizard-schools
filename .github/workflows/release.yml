@@ -4,20 +4,34 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Existing version tag to build and verify (for example, v2.14.3)
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ inputs.release-tag || github.ref_name }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   release:
-    name: Build & Publish Release (Draft)
+    name: Build & Prepare Release
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
 
     steps:
       - name: Checkout tagged commit
         uses: actions/checkout@v5
         with:
+          ref: refs/tags/${{ inputs.release-tag || github.ref_name }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,46 +47,98 @@ jobs:
           npm run validate
           npm test
 
-      - name: Verify tag matches manifest version
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-
-          version = json.load(open("module.json", encoding="utf-8"))["version"]
-          expected = f"v{version}"
-          actual = os.environ["RELEASE_TAG"]
-          if actual != expected:
-              raise SystemExit(f"Tag {actual!r} does not match module version {expected!r}")
-          print(f"OK: {actual} matches module.json")
-          PY
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      - name: Verify tag matches manifest version
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          version = json.loads(Path("module.json").read_bytes())["version"]
+          expected = f"v{version}"
+          actual = os.environ["RELEASE_TAG"]
+          if actual != expected:
+              raise SystemExit(f"Tag {actual!r} does not match module version {expected!r}")
+          print(f"OK: {actual} matches module.json")
+
       - name: Build module ZIPs
         run: |
-          python dev-tools/buildScripts/build_release.py --dist dist --ref "${GITHUB_SHA}" --allow-dirty
+          python dev-tools/buildScripts/build_release.py --dist dist --ref HEAD --allow-dirty
           ls -lah dist
 
-      - name: Verify expected assets
+      - name: Prepare or verify GitHub release assets
+        shell: python
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(python -c 'import json; print(json.load(open("module.json"))["version"])')"
-          test -f "dist/dnd5e-2024-wizard-schools.zip"
-          test -f "dist/dnd5e-2024-wizard-schools-${VERSION}.zip"
-          test -f "module.json"
-          echo "OK: release assets exist"
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
 
-      - name: Create GitHub Release (DRAFT) and upload assets
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: true
-          generate_release_notes: true
-          files: |
-            dist/dnd5e-2024-wizard-schools.zip
-            dist/dnd5e-2024-wizard-schools-*.zip
-            module.json
+          tag = os.environ["RELEASE_TAG"]
+          version = tag.removeprefix("v")
+          manifest = Path("module.json")
+          assets = [
+              Path("dist/dnd5e-2024-wizard-schools.zip"),
+              Path(f"dist/dnd5e-2024-wizard-schools-{version}.zip"),
+              manifest,
+          ]
+          digests = {}
+          for path in assets:
+              with path.open("rb") as stream:
+                  digests[path.name] = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+
+          # Re-read release state after each write. GitHub can commit a write
+          # even when its response reports a server error.
+          for delay in (1, 2, 4, 8, 0):
+              result = subprocess.run(
+                  ["gh", "release", "view", tag, "--json", "isDraft,assets"],
+                  capture_output=True, text=True,
+              )
+              if result.returncode == 0:
+                  release = json.loads(result.stdout)
+                  uploaded = {
+                      asset["name"]: asset.get("digest")
+                      for asset in release["assets"] if asset["state"] == "uploaded"
+                  }
+                  missing = [str(path) for path in assets if path.name not in uploaded]
+                  if not release["isDraft"]:
+                      if missing:
+                          raise SystemExit(f"Published release {tag} is missing: {', '.join(missing)}")
+                      published_manifest = subprocess.check_output(
+                          ["gh", "release", "download", tag, "--pattern", manifest.name, "--output", "-"]
+                      )
+                      if json.loads(published_manifest) != json.loads(manifest.read_bytes()):
+                          raise SystemExit(f"Published manifest does not match tag {tag}")
+                      print(f"OK: published release {tag} has all expected assets and the matching manifest")
+                      break
+
+                  for name, digest in digests.items():
+                      if name in uploaded and uploaded[name] != digest:
+                          raise SystemExit(f"Draft asset {name} has a different SHA-256 digest")
+                  if not missing:
+                      print(f"OK: draft release {tag} has all expected assets with matching SHA-256 digests")
+                      break
+                  if delay:
+                      subprocess.run(["gh", "release", "upload", tag, *missing])
+              elif result.stderr.strip() == "release not found":
+                  if delay:
+                      subprocess.run(
+                          ["gh", "release", "create", tag, "--verify-tag", "--draft", "--generate-notes"]
+                      )
+              else:
+                  print(result.stderr.strip(), flush=True)
+
+              if delay:
+                  time.sleep(delay)
+          else:
+              raise SystemExit(f"Could not verify release assets for {tag} after retries")
