@@ -2,18 +2,15 @@
 
 [Español](README.md) | **English**
 
+![Foundry VTT verified](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/main/module.json&query=%24.compatibility.verified&label=Foundry%20VTT%20verified&color=blue&logo=foundryvirtualtabletop&logoColor=white)
+![dnd5e verified](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/main/module.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=dnd5e%20verified&color=blue&logo=dungeonsanddragons&logoColor=red)
+[![Downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=Downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
+
 <p align="center">
   <img src="docs/foundry/assets/banner-wizard-schools.webp" alt="D&D5e Wizard Schools: four classic Wizard subclasses">
 </p>
 
-![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
-![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
-[![Latest release](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools?label=release)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=total%20downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
-
-Adds the Conjurer, Enchanter, Necromancer, and Transmuter Wizard subclasses to the 2024 Wizard progression.
+> Adds the Conjurer, Enchanter, Necromancer, and Transmuter Wizard subclasses to the 2024 Wizard progression.
 
 ## Status
 

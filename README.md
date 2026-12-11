@@ -2,19 +2,15 @@
 
 **Español** | [English](README.en.md)
 
+![Foundry VTT verificado](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/main/module.json&query=%24.compatibility.verified&label=Foundry%20VTT%20verificado&color=blue&logo=foundryvirtualtabletop&logoColor=white)
+![dnd5e verificado](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/main/module.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=dnd5e%20verificado&color=blue&logo=dungeonsanddragons&logoColor=red)
+[![Descargas](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=Descargas)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
+
 <p align="center">
   <img src="docs/foundry/assets/banner-wizard-schools.webp" alt="D&D5e Wizard Schools: cuatro subclases clásicas de mago">
 </p>
 
-![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
-![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
-[![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/latest)
-[![Descargas totales](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases)
-
-
-Añade las subclases de mago Conjurador, Encantador, Nigromante y Transmutador a la progresión de mago de 2024.
+>Añade las subclases de mago Conjurador, Encantador, Nigromante y Transmutador a la progresión de mago de 2024.
 
 ## Estado
 
@@ -40,12 +36,10 @@ Activa el módulo junto con dnd5e y el PHB 2024.
 
 El compendio nativo **D&D 2024 - Wizard Schools** contiene 24 documentos en cuatro carpetas. Añade una subclase y sus rasgos a un mago desde el compendio.
 
-| Subclase | Nivel 3 | Nivel 6 | Nivel 10 | Nivel 14 |
-| --- | --- | --- | --- | --- |
-| Conjurador | Conjuration Savant, Minor Conjuration | Benign Transposition | Focused Conjuration | Durable Summons |
-| Encantador | Enchantment Savant, Hypnotic Gaze | Instinctive Charm | Split Enchantment | Alter Memories |
-| Nigromante | Necromancy Savant, Grim Harvest | Undead Thralls | Inured to Undeath | Command Undead |
-| Transmutador | Transmutation Savant, Minor Alchemy | Transmuter's Stone | Shapechanger | Master Transmuter |
+| Conjurador | Experto en Conjuración, Conjuración Menor | Trasposición Benigna | Conjuración Concentrada | Invocaciones Duraderas |
+| Encantador | Experto en Encantamiento, Mirada Hipnótica | Encantamiento Instintivo | Duplicar Encantamiento | Modificar Recuerdos |
+| Nigromante | Experto en Nigromancia, Cosecha Siniestra | Siervos Muertos Vivientes | Habituado a la Muerte en Vida | Controlar Muertos Vivientes |
+| Transmutador | Experto en Transmutación, Alquimia Menor | Piedra de Transmutador | Cambiar de Forma | Maestro Transmutador |
 
 ## Actualización
 
