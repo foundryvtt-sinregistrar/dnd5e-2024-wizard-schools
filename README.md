@@ -36,6 +36,8 @@ Activa el módulo junto con dnd5e y el PHB 2024.
 
 El compendio nativo **D&D 2024 - Wizard Schools** contiene 24 documentos en cuatro carpetas. Añade una subclase y sus rasgos a un mago desde el compendio.
 
+| Subclase | Nivel 3 | Nivel 6 | Nivel 10 | Nivel 14 |
+| --- | --- | --- | --- | --- |
 | Conjurador | Experto en Conjuración, Conjuración Menor | Trasposición Benigna | Conjuración Concentrada | Invocaciones Duraderas |
 | Encantador | Experto en Encantamiento, Mirada Hipnótica | Encantamiento Instintivo | Duplicar Encantamiento | Modificar Recuerdos |
 | Nigromante | Experto en Nigromancia, Cosecha Siniestra | Siervos Muertos Vivientes | Habituado a la Muerte en Vida | Controlar Muertos Vivientes |
