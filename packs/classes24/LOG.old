@@ -1,3 +1,7 @@
-2026/11/27-10:39:05.740199 70485bbff6c0 Recovering log #36
-2026/11/27-10:39:05.759532 70485bbff6c0 Delete type=0 #36
-2026/11/27-10:39:05.760379 70485bbff6c0 Delete type=3 #34
+2026/11/30-13:24:18.258399 759bbabfe6c0 Recovering log #39
+2026/11/30-13:24:18.271372 759bbabfe6c0 Delete type=0 #39
+2026/11/30-13:24:18.272146 759bbabfe6c0 Delete type=3 #38
+2026/11/30-15:37:54.324169 7599abfff6c0 Level-0 table #43: started
+2026/11/30-15:37:54.324622 7599abfff6c0 Level-0 table #43: 0 bytes OK
+2026/11/30-15:37:54.330469 7599abfff6c0 Delete type=0 #41
+2026/11/30-15:37:54.352329 7599abfff6c0 Manual compaction at level-0 from '!folders!wz24FolderConj01' @ 72057594037927935 : 1 .. '!items.effects!wz24NecInured001.wz24NecResist001' @ 0 : 0; will stop at (end)
